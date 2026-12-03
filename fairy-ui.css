@@ -1,0 +1,150 @@
+/* =========================================================
+   Campus Fairy 2.0 · capa visual (se carga al final de cada página)
+   No toca el login ni los scripts de cada página.
+   ========================================================= */
+:root{--fu-bg:#050505;--fu-card:#111;--fu-line:#2c2710;--fu-gold:#FFD700;--fu-gold2:#FFA800;--fu-txt:#F2F2F2;--fu-mut:#A3A3A3;--fu-wa:#25D366}
+html{background:var(--fu-bg)}
+body{background:var(--fu-bg)!important;color:var(--fu-txt);font-family:'Inter',system-ui,sans-serif;padding:76px 0 96px;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--fu-gold);outline-offset:2px}
+
+/* se oculta lo viejo (el contenido de cada página queda igual) */
+#mainContent .header,#mainContent .sidebar,#mainContent .overlay{display:none!important}
+
+/* ---------- encabezado ---------- */
+.fu-top{position:fixed;top:0;left:0;right:0;z-index:2001;height:68px;background:rgba(5,5,5,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fu-top-in{max-width:520px;margin:0 auto;height:100%;padding:0 10px;display:flex;align-items:center;gap:6px}
+.fu-burger{width:42px;height:44px;display:grid;place-items:center;color:var(--fu-gold);background:none;border:0;flex:none;cursor:pointer}
+.fu-logo{height:44px;width:auto;flex:none}
+.fu-clock{flex:1;min-width:0;border:1.5px solid var(--fu-gold);border-radius:13px;background:#0c0c0c;padding:3px 8px 4px;line-height:1.2}
+.fu-clock .t{color:var(--fu-gold);font-weight:700;text-align:center;font-size:9.5px;margin-bottom:1px}
+.fu-clock .r{display:flex;justify-content:space-between;gap:6px}
+.fu-clock small{display:block;color:var(--fu-mut);font-size:9px}
+.fu-clock b{color:var(--fu-gold);font-size:12.5px;display:block}
+.fu-clock select{background:#1b1b1b;color:var(--fu-txt);border:0;border-radius:6px;font:inherit;font-size:9px;padding:0;max-width:62px}
+.fu-sz{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fu-szb{display:flex;background:#1a1a1a;border:1px solid #3a3a3a;border-radius:14px;overflow:hidden}
+.fu-szb button{width:30px;height:28px;color:var(--fu-gold);font-weight:700;background:none;border:0;cursor:pointer}
+.fu-sz span{font-size:8.5px;color:var(--fu-mut);text-align:center;line-height:1.1;max-width:66px}
+
+/* ---------- barra inferior ---------- */
+.fu-nav{position:fixed;left:0;right:0;bottom:0;z-index:2001;background:#0d0d0d;border-top:1px solid var(--fu-line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}
+.fu-nav-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.fu-nav a{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:600;color:var(--fu-mut);text-decoration:none;border-radius:12px}
+.fu-nav a.on{color:var(--fu-gold)}
+.fu-nav svg{width:24px;height:24px}
+
+/* ---------- menú lateral ---------- */
+.fu-veil{position:fixed;inset:0;background:rgba(0,0,0,.65);opacity:0;visibility:hidden;transition:.25s;z-index:3500}
+.fu-drawer{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;background:#111;border-right:1px solid var(--fu-line);z-index:3600;transform:translateX(-102%);transition:transform .28s;padding:22px 16px;overflow-y:auto}
+.fu-open .fu-veil{opacity:1;visibility:visible}.fu-open .fu-drawer{transform:none}
+.fu-drawer .dl{display:flex;justify-content:center;margin:4px 0 18px}.fu-drawer .dl img{width:140px}
+.fu-drawer a,.fu-drawer button.fu-acc{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:0 8px;border-radius:12px;font:inherit;font-weight:600;font-size:15px;color:var(--fu-gold);text-decoration:none;background:none;border:0;cursor:pointer;text-align:left}
+.fu-drawer .wa{color:var(--fu-wa);border-bottom:1px solid #2a2a2a;border-radius:0;margin-bottom:6px;justify-content:flex-start}
+.fu-drawer button.fu-acc.on{background:#1d1d1d}
+.fu-drawer .sub{display:none;padding:0 0 6px 30px}.fu-drawer .sub.on{display:block}
+.fu-drawer .sub a{color:#ddd;font-weight:500;min-height:42px;font-size:14.5px}
+.fu-drawer .out{color:#FF4D4D;border-top:1px solid #2a2a2a;border-radius:0;margin-top:8px;justify-content:flex-start}
+.fu-drawer .here{color:var(--fu-gold)!important;font-weight:700!important}
+
+/* ---------- títulos y contenedores de todas las páginas ---------- */
+h1{margin-top:14px!important;margin-bottom:4px;color:var(--fu-gold)!important;text-align:center;font-size:26px!important;font-weight:800!important;letter-spacing:-.01em;line-height:1.2}
+.pagina{margin:0 auto!important;padding:8px 16px 16px!important;max-width:520px}
+.fu-sub{text-align:center;color:var(--fu-mut);font-size:14px;margin-top:2px;line-height:1.4}
+.fu-h2{color:var(--fu-gold);font-size:15px;font-weight:700;margin:22px 0 10px}
+
+/* hubs: tarjetas con el mismo lenguaje del prototipo (solo links dentro de .grid) */
+.grid>a.card{background:var(--fu-card)!important;border:1.5px solid var(--fu-line)!important;border-radius:20px!important;box-shadow:none!important;min-height:104px!important;gap:9px!important;padding:12px 8px!important;font-size:14px!important;font-weight:700!important;max-width:none!important}
+.grid>a.card:active,.grid>a.card:hover{border-color:var(--fu-gold)!important;box-shadow:none!important}
+.grid>a.card i,.grid>a.card .salsa-s{font-size:30px!important}
+
+/* ---------- login (mismos ids, nueva cara) ---------- */
+#passwordModal{background:radial-gradient(100% 45% at 50% 0%,rgba(255,200,0,.16),transparent 65%),#050505!important}
+.modal-content{background:transparent!important;border:0!important;max-width:380px!important}
+.modal-content img{width:190px!important}
+.modal-content h2{font-size:24px!important;font-weight:800!important}
+#passInput{min-height:56px;border-radius:14px!important;border:1.5px solid var(--fu-gold)!important;background:#111!important;font-size:17px!important}
+.btn-entrar{min-height:54px;border-radius:14px!important;font-size:17px!important;font-weight:800!important;background:linear-gradient(135deg,#FFD700,#FFA800)!important;box-shadow:0 8px 24px rgba(255,168,0,.22)}
+#btnContactoModal{border-radius:14px!important;min-height:46px}
+#welcomeToast{background:radial-gradient(100% 45% at 50% 30%,rgba(255,200,0,.14),transparent 65%),#050505!important}
+
+/* ---------- inicio / ayuda ---------- */
+.fu-hint{margin:14px 0 0;text-align:center;color:#ddd;font-size:14px;line-height:1.45;background:#0c0c0c;border:1px dashed #4a3f00;border-radius:14px;padding:11px 14px}
+.fu-hint b{color:var(--fu-gold)}
+.fu-bots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fu-bot{border:1.5px solid var(--fu-line);background:var(--fu-card);border-radius:20px;padding:14px 12px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:124px;color:var(--fu-txt);cursor:pointer}
+.fu-bot:active{border-color:var(--fu-gold)}
+.fu-bot svg{color:var(--fu-gold)}
+.fu-bot b{font-size:14.5px;line-height:1.2}
+.fu-bot span{color:var(--fu-mut);font-size:12px;line-height:1.3}
+.fu-bot em{font-style:normal;font-size:11px;color:#6fdc8c;display:flex;align-items:center;gap:5px;font-weight:600;margin-top:auto}
+.fu-bot em::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ddc84}
+.fu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fu-card{min-height:96px;border-radius:20px;background:var(--fu-card);border:1.5px solid var(--fu-line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:12.5px;padding:10px 4px;text-align:center;color:var(--fu-txt);text-decoration:none}
+.fu-card:active{border-color:var(--fu-gold)}
+.fu-card i,.fu-card .s{color:var(--fu-gold);font-size:28px;font-style:normal;font-weight:900;line-height:1}
+.fu-cont,.fu-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--fu-line);background:var(--fu-card);border-radius:18px;padding:10px 14px;min-height:62px;font-size:15px;margin-bottom:8px;color:var(--fu-txt);text-decoration:none;cursor:pointer}
+.fu-cont small,.fu-row small{display:block;color:var(--fu-mut);font-size:12px;font-weight:400}
+.fu-cont i,.fu-row i{color:var(--fu-gold);font-size:22px;width:26px;text-align:center}
+.fu-person{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:62px;justify-content:center;margin-top:12px;border:1.5px solid var(--fu-wa);border-radius:16px;color:var(--fu-wa);font-weight:700;text-decoration:none;font-size:15px;padding:8px}
+.fu-person small{color:var(--fu-mut);font-weight:400;font-size:12px}
+.fu-empty{text-align:center;color:var(--fu-mut);padding:16px 0;font-size:14px}
+
+/* ---------- mi ruta ---------- */
+.fu-tabs{display:flex;gap:8px;justify-content:center;margin:14px 0 0}
+.fu-pill{min-height:40px;min-width:120px;padding:0 16px;border-radius:20px;border:1.5px solid var(--fu-line);background:var(--fu-card);color:var(--fu-txt);font-weight:700;font-size:14px;cursor:pointer}
+.fu-pill.on{background:var(--fu-gold);color:#111;border-color:var(--fu-gold)}
+.fu-prog{border:1.5px solid var(--fu-line);background:var(--fu-card);border-radius:18px;padding:12px 14px;margin:14px 0 0}
+.fu-prog h4{color:var(--fu-gold);font-size:13px;margin:0 0 8px}
+.fu-bar{height:10px;border-radius:99px;background:#222;overflow:hidden;margin:6px 0}
+.fu-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--fu-gold),var(--fu-gold2))}
+.fu-prog small{color:var(--fu-mut);font-size:12px}
+.fu-step{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--fu-line);background:var(--fu-card);border-radius:18px;padding:10px 14px;min-height:64px;margin-bottom:8px;font-size:15px;color:var(--fu-txt);text-decoration:none}
+.fu-step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1d1d1d;color:var(--fu-mut);font-weight:700;flex:none}
+.fu-step.done .n{background:#1f3d1f;color:#6fdc8c}
+.fu-step.now{border-color:var(--fu-gold);background:linear-gradient(150deg,#2a2105,#111 70%)}
+.fu-step.now .n{background:var(--fu-gold);color:#111}
+.fu-step small{display:block;color:var(--fu-mut);font-size:12px}
+.fu-step .go{margin-left:auto;background:linear-gradient(135deg,#FFD700,#FFA800);color:#111;padding:7px 12px;border-radius:11px;font-size:13px;font-weight:800;flex:none}
+.fu-note{text-align:center;color:var(--fu-mut);font-size:12px;margin:14px 0 4px;line-height:1.4}
+
+/* ---------- biblioteca ---------- */
+.fu-search{display:flex;align-items:center;gap:10px;min-height:52px;border:1.5px solid var(--fu-line);background:var(--fu-card);border-radius:16px;padding:0 14px;margin-top:14px}
+.fu-search:focus-within{border-color:var(--fu-gold)}
+.fu-search input{flex:1;min-width:0;background:none;border:0;color:var(--fu-txt);font:inherit;font-size:16px;outline:none}
+.fu-pills{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.fu-pills .fu-pill{min-width:0;min-height:38px;padding:0 14px;font-size:13px}
+
+/* ---------- bots (hoja a pantalla completa) ---------- */
+.fu-sheet{position:fixed;inset:0;z-index:5000;background:#050505;display:none;flex-direction:column}
+.fu-sheet.on{display:flex}
+.fu-sh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--fu-line);flex:none}
+.fu-sh .av{width:40px;height:40px;border-radius:50%;background:var(--fu-gold);display:grid;place-items:center;color:#111;flex:none}
+.fu-sh b{color:var(--fu-gold);font-size:16px;display:block;line-height:1.2}.fu-sh small{color:var(--fu-mut);font-size:12px;font-weight:400}
+.fu-sh .t{flex:1}.fu-sh .x{width:44px;height:44px;font-size:26px;color:var(--fu-mut);background:none;border:0;cursor:pointer}
+.fu-body{flex:1;overflow-y:auto;padding:20px 16px 28px;display:flex;flex-direction:column;gap:18px;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+.fu-m{max-width:90%;padding:13px 16px;border-radius:16px 16px 16px 4px;background:#171717;border:1px solid #2a2a2a;font-size:15px;line-height:1.55}
+.fu-m.me{align-self:flex-end;max-width:80%;background:linear-gradient(135deg,#FFD700,#FFA800);color:#111;border:0;font-weight:600;border-radius:16px 16px 4px 16px}
+.fu-m .src{margin-top:12px;font-size:12.5px;color:var(--fu-gold)}
+.fu-opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.fu-opt,.fu-m .fu-go{min-height:48px;border-radius:13px;border:1.5px solid var(--fu-gold);color:var(--fu-gold);font-weight:600;padding:0 14px;text-align:left;font-size:14.5px;background:none;cursor:pointer;display:flex;align-items:center;text-decoration:none}
+.fu-m .fu-go{margin-top:14px;justify-content:center;background:linear-gradient(135deg,#FFD700,#FFA800);color:#111;font-weight:800;border:0}
+.fu-flow{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.fu-flow .tx{align-self:flex-start;font-size:14.5px;line-height:1.45}
+.fu-ph{position:relative;width:170px;aspect-ratio:340/603;border-radius:22px;overflow:hidden;border:5px solid #262626;background:#000}
+.fu-ph img{width:100%;height:100%;object-fit:fill;display:block}
+.fu-spot{position:absolute;border:3px solid var(--fu-gold);border-radius:10px;background:transparent;padding:0;animation:fu-pl 1.8s infinite;cursor:pointer}
+@keyframes fu-pl{0%,100%{box-shadow:0 0 0 800px rgba(0,0,0,.72),0 0 0 0 rgba(255,215,0,.9)}50%{box-shadow:0 0 0 800px rgba(0,0,0,.72),0 0 0 12px rgba(255,215,0,0)}}
+.fu-flow .cnt{font-size:13px;font-weight:700;color:var(--fu-gold)}
+.fu-flow .bt{display:flex;gap:8px;width:100%}
+.fu-flow .bt button{flex:1;min-height:46px;border-radius:13px;font-weight:700;font-size:14.5px;cursor:pointer}
+.fu-flow .bt .g{border:1.5px solid #3a3300;color:var(--fu-gold);background:#0c0c0c}
+.fu-flow .bt .p{border:0;background:linear-gradient(135deg,#FFD700,#FFA800);color:#111;flex:1.4}
+.fu-person-b{margin:0 16px 10px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--fu-wa);font-weight:600;font-size:13.5px;border:1px solid var(--fu-wa);border-radius:12px;text-decoration:none;flex:none;max-width:488px;align-self:center;width:calc(100% - 32px);box-sizing:border-box}
+.fu-ask{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--fu-line);flex:none;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+.fu-ask input{flex:1;min-width:0;min-height:50px;border-radius:14px;border:1.5px solid var(--fu-line);background:var(--fu-card);color:var(--fu-txt);font:inherit;font-size:16px;padding:0 14px}
+.fu-ask input:focus{outline:none;border-color:var(--fu-gold)}
+.fu-ask button{width:50px;border-radius:14px;background:linear-gradient(135deg,#FFD700,#FFA800);color:#111;display:grid;place-items:center;border:0;cursor:pointer}
+.fu-toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:24px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;z-index:6000;text-align:center;max-width:90%}
+.fu-toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.fu-spot{animation:none}}

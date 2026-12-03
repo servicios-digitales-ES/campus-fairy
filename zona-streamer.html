@@ -264,6 +264,7 @@ h1 {
 .card:hover { border-color: #ffd700; box-shadow: 0 8px 30px rgba(255,215,0,0.15); }
 .card i { font-size: 44px; color: #ffd700; }
 </style>
+<link rel="stylesheet" href="fairy-ui.css">
 </head>
 
 <body onload="checkSession()">
@@ -372,9 +373,14 @@ h1 {
 
   <!-- ✅ EDITABLE — CONTENIDO -->
   <section class="pagina" id="contenido">
-
-    <h1>Zona Streamer — Fairy Agency</h1>
-
+    <h1>Zona Streamer</h1>
+    <p class="fu-hint" id="fu-hello">Todo lo que necesitas, en un solo lugar.</p>
+    <p class="fu-hint"><b>¿Dudas?</b> Pregúntale a uno de los dos asistentes. Responden 24/7.</p>
+    <div class="fu-bots">
+      <button class="fu-bot" data-fu-bot="guia"><i class="fa-solid fa-graduation-cap" style="color:#FFD700;font-size:24px"></i><b>Guía Fairy Bot</b><span>Te enseña a usar el campus</span><em>24/7 disponible</em></button>
+      <button class="fu-bot" data-fu-bot="sop"><i class="fa-solid fa-headset" style="color:#FFD700;font-size:24px"></i><b>Fairy Soporte Bot</b><span>Respuestas directas a tus dudas</span><em>24/7 disponible</em></button>
+    </div>
+    <div class="fu-h2">Explora el campus</div>
     <div class="grid">
       <a href="fairy-academy.html" class="card"><i class="fa-solid fa-graduation-cap"></i>Fairy Academy</a>
       <a href="salsa.html" class="card"><span class="salsa-s" style="font-size:44px;">S</span>SALSA</a>
@@ -383,7 +389,8 @@ h1 {
       <a href="noticias.html" class="card"><i class="fa-solid fa-newspaper"></i>Noticias</a>
       <a href="reglamento-interno.html" class="card"><i class="fa-solid fa-file-contract"></i>Reglamento</a>
     </div>
-
+    <div class="fu-h2">Sigue donde lo dejaste</div>
+    <div id="fu-continue"></div>
   </section>
 
 </div><!-- /mainContent -->
@@ -491,5 +498,6 @@ function toggleSub(id) {
      ❌ NO TOCAR — FIN SCRIPTS
 ════════════════════════════════════════════ -->
 
+<script src="fairy-ui.js"></script>
 </body>
 </html>
